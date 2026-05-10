@@ -1,0 +1,17 @@
+{
+  "name": "task-management-application",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A full-stack task management web application with authentication, task CRUD, and real-time updates.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2"
+  }
+}

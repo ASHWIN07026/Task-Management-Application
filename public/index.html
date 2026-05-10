@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="auth-view" id="authView">
+        <div class="brand-panel">
+          <p class="eyebrow">Task Management</p>
+          <h1>Plan, track, and finish the work that matters.</h1>
+          <p class="lead">A full-stack task board with secure accounts, live updates, filters, and mobile-friendly task controls.</p>
+        </div>
+        <form class="auth-card" id="authForm">
+          <div class="tabs" role="tablist" aria-label="Authentication mode">
+            <button type="button" class="tab active" data-mode="login">Log in</button>
+            <button type="button" class="tab" data-mode="register">Register</button>
+          </div>
+          <label class="field register-only hidden">
+            <span>Name</span>
+            <input id="nameInput" autocomplete="name" placeholder="Your name" />
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input id="emailInput" type="email" autocomplete="email" placeholder="you@example.com" required />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input id="passwordInput" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required />
+          </label>
+          <button class="primary-btn" id="authSubmit">Log in</button>
+          <p class="form-error" id="authError"></p>
+        </form>
+      </section>
+
+      <section class="app-view hidden" id="appView">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Workspace</p>
+            <h1 id="welcomeTitle">Tasks</h1>
+          </div>
+          <button class="ghost-btn" id="logoutBtn" type="button">Log out</button>
+        </header>
+
+        <section class="stats-grid" aria-label="Task summary">
+          <article class="stat">
+            <span>Total</span>
+            <strong id="totalCount">0</strong>
+          </article>
+          <article class="stat">
+            <span>In progress</span>
+            <strong id="progressCount">0</strong>
+          </article>
+          <article class="stat">
+            <span>Done</span>
+            <strong id="doneCount">0</strong>
+          </article>
+          <article class="stat">
+            <span>High priority</span>
+            <strong id="highCount">0</strong>
+          </article>
+        </section>
+
+        <section class="workspace">
+          <form class="task-form" id="taskForm">
+            <h2 id="formTitle">Create task</h2>
+            <input type="hidden" id="editingId" />
+            <label class="field">
+              <span>Title</span>
+              <input id="taskTitle" maxlength="80" placeholder="Design dashboard layout" required />
+            </label>
+            <label class="field">
+              <span>Description</span>
+              <textarea id="taskDescription" maxlength="280" rows="4" placeholder="Add useful context"></textarea>
+            </label>
+            <div class="form-row">
+              <label class="field">
+                <span>Status</span>
+                <select id="taskStatus">
+                  <option value="todo">To do</option>
+                  <option value="in-progress">In progress</option>
+                  <option value="done">Done</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Priority</span>
+                <select id="taskPriority">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">
+              <span>Due date</span>
+              <input id="taskDueDate" type="date" />
+            </label>
+            <div class="actions">
+              <button class="primary-btn" id="saveTaskBtn">Save task</button>
+              <button class="ghost-btn hidden" id="cancelEditBtn" type="button">Cancel</button>
+            </div>
+            <p class="form-error" id="taskError"></p>
+          </form>
+
+          <section class="task-area">
+            <div class="task-toolbar">
+              <div class="search-box">
+                <span aria-hidden="true">⌕</span>
+                <input id="searchInput" placeholder="Search tasks" />
+              </div>
+              <select id="filterStatus" aria-label="Filter by status">
+                <option value="all">All statuses</option>
+                <option value="todo">To do</option>
+                <option value="in-progress">In progress</option>
+                <option value="done">Done</option>
+              </select>
+            </div>
+            <div class="task-list" id="taskList"></div>
+            <div class="empty-state hidden" id="emptyState">
+              <h2>No tasks found</h2>
+              <p>Create a task or adjust your filters to see work here.</p>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
